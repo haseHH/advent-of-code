@@ -1,0 +1,5 @@
+# I don't want to pin everything in my Devcontainer
+.devcontainer/devcontainer-lock.json
+
+# Hide real puzzle input
+input.txt

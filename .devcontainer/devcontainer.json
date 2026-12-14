@@ -1,37 +1,23 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/ubuntu
 {
-  "name": "coding-streams",
-  // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  "image": "mcr.microsoft.com/devcontainers/base:noble",
-  // Features to add to the dev container. More info: https://containers.dev/features.
+  "name": "advent-of-code",
+  // Latest Ubuntu LTS
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
-    "ghcr.io/devcontainers/features/powershell:1": {
+    // Add Powershell
+    "ghcr.io/devcontainers/features/powershell:2": {
       "version": "latest"
-    },
-    "ghcr.io/devcontainers-extra/features/apt-packages:1": {
-      "packages": "ca-certificates,curl,wget,build-essential,jq,python3.12,python-is-python3,pipx"
     }
   },
-  // Use 'forwardPorts' to make a list of ports inside the container available locally.
-  // "forwardPorts": [],
-  // Configure tool-specific properties.
   "customizations": {
     "vscode": {
       "extensions": [
         "eamodio.gitlens",
         "yzhang.markdown-all-in-one",
-        "DavidAnson.vscode-markdownlint",
-        "mechatroner.rainbow-csv"
+        "DavidAnson.vscode-markdownlint"
       ]
     }
   },
-  // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-  // "remoteUser": "root",
-  // Use 'postCreateCommand' to run commands after the container is created.
   "postCreateCommand": {
-    "installPythonPackages": "pipx install yq",
-    "setupPowerShellProfile": "pwsh -File '/workspaces/coding-streams/.devcontainer/Set-Profile.ps1' -noni -nol -nop"
+    "setupPowerShellProfile": "pwsh -File '/workspaces/advent-of-code/.devcontainer/Set-Profile.ps1' -NoLogo -NonInteractive -NoProfile"
   }
 }
